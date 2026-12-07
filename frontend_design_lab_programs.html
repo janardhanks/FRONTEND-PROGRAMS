@@ -1,0 +1,1875 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Frontend Design Lab — Programs</title><style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--line:#26334b;--text:#e8eef9;--muted:#9aa9c0;--accent:#62a5ff;--green:#2ecc91}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}.top{position:sticky;top:0;z-index:5;background:#0b1020ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:18px max(18px,calc((100% - 1100px)/2))}.top h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px)}.top p{margin:0;color:var(--muted)}.wrap{max-width:1100px;margin:auto;padding:22px 18px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.tools input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--text);font-size:15px}.tools button,.copy{border:0;border-radius:9px;padding:11px 15px;background:var(--accent);color:#061326;font-weight:700;cursor:pointer}.tools button.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line)}.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;margin-bottom:24px}.index a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px;font-size:13px}.index a:hover{border-color:var(--accent)}.program{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:16px 0;overflow:hidden}.program-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 18px;border-bottom:1px solid var(--line)}.num{font-size:11px;letter-spacing:1.5px;color:var(--accent);font-weight:800}.program h2{font-size:18px;margin:5px 0 0}.program pre{margin:0;padding:18px;overflow:auto;max-height:650px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d9e5f7}.foot{border-top:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.small{padding:8px 11px;font-size:12px}.status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--green);color:#042116;padding:10px 16px;border-radius:20px;font-weight:700;display:none;z-index:10}.empty{display:none;color:var(--muted);text-align:center;padding:30px}.note{color:var(--muted);font-size:13px;margin:0 0 18px}.program[hidden]{display:none}@media(max-width:600px){.program-head{align-items:flex-start}.program h2{font-size:16px}.program-head .copy{padding:9px;font-size:12px}.program pre{font-size:12px}.foot{gap:10px}}
+</style></head><body><header class="top"><h1>Frontend Design Lab</h1><p>All 12 programs from your PDF · Search, view and copy</p></header><main class="wrap"><div class="tools"><input id="search" type="search" placeholder="Search programs or code..."><button onclick="copyAll()">Copy all programs</button><button class="secondary" onclick="expandAll(true)">Expand all</button><button class="secondary" onclick="expandAll(false)">Collapse all</button></div><p class="note">Tap a program title in the index to jump to it. Use “Copy all” to copy that complete program's text, then paste it into your editor. For projects with multiple files, separate the HTML, CSS, JavaScript, React and JSON sections when saving.</p><nav class="index"><a href="#p1">01. Create a Structured Webpage using Semantic HTML</a><a href="#p2">02. Design a Responsive Layout using CSS (Flexbox &amp; Grid)</a><a href="#p3">03. Create a Mobile-First Responsive Webpage</a><a href="#p4">04. Build a Styled UI using Tailwind CSS (CDN)</a><a href="#p5">05. Build a Registration Form with Validation</a><a href="#p6">06. Build a Calculator using JavaScript and Enhance Features</a><a href="#p7">07. Implement DOM Manipulation for a Dynamic UI</a><a href="#p8">08. Fetch and Display API Data with Error Handling</a><a href="#p9">09. Convert a Static HTML Page into React Components (Using CDN)</a><a href="#p10">10. Build a Mini Dashboard using React</a><a href="#p11">11. Solve UI Problems using AI with Minimal Prompts</a><a href="#p12">12. Deploy a Production-Ready Frontend Application</a></nav><div id="programs"><section class="program" id="p1" data-search="create a structured webpage using semantic html 1. create a structured webpage using semantic html
+a. design a webpage using &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, and &lt;footer&gt;
+for a college event page.
+b. include a schedule table, speaker list, images, and navigation links.
+
+lab1.html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;title&gt;science in action day&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style1.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;header&gt;
+    &lt;h1&gt;the national college&lt;/h1&gt;
+    &lt;h2&gt;science in action day&lt;/h2&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+    &lt;a href=&quot;#about&quot;&gt;about&lt;/a&gt;">
+<div class="program-head"><div><span class="num">PROGRAM 01</span><h2>Create a Structured Webpage using Semantic HTML</h2></div><button class="copy" onclick="copyProgram(1)">Copy all</button></div>
+<pre id="code1"><code>1. Create a Structured Webpage using Semantic HTML
+a. Design a webpage using &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, and &lt;footer&gt;
+for a college event page.
+b. Include a schedule table, speaker list, images, and navigation links.
+
+Lab1.html
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;title&gt;Science in Action Day&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style1.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;header&gt;
+    &lt;h1&gt;The National College&lt;/h1&gt;
+    &lt;h2&gt;Science in Action Day&lt;/h2&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+    &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;
+    &lt;a href=&quot;#schedule&quot;&gt;Schedule&lt;/a&gt;
+    &lt;a href=&quot;#speakers&quot;&gt;Speakers&lt;/a&gt;
+    &lt;a href=&quot;#gallery&quot;&gt;Gallery&lt;/a&gt;
+    &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;section id=&quot;about&quot;&gt;
+    &lt;h2&gt;About the Event&lt;/h2&gt;
+
+    &lt;article&gt;
+        &lt;p&gt;
+            Science in Action Day is organized by National College to
+encourage
+            students to learn science through experiments, exhibitions,
+            and expert talks.
+        &lt;/p&gt;
+    &lt;/article&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;schedule&quot;&gt;
+
+&lt;h2&gt;Event Schedule&lt;/h2&gt;
+
+&lt;table&gt;
+
+&lt;tr&gt;
+&lt;th&gt;Time&lt;/th&gt;
+&lt;th&gt;Program&lt;/th&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;9:30 AM&lt;/td&gt;
+&lt;td&gt;Inauguration&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;10:30 AM&lt;/td&gt;
+&lt;td&gt;Science Exhibition&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;11:30 AM&lt;/td&gt;
+&lt;td&gt;Guest Lecture&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;2:00 PM&lt;/td&gt;
+&lt;td&gt;Quiz Competition&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;/table&gt;
+
+&lt;/section&gt;
+
+&lt;section id=&quot;speakers&quot;&gt;
+
+&lt;h2&gt;Guest Speakers&lt;/h2&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Dr. Ramesh Kumar&lt;/li&gt;
+&lt;li&gt;Dr. Priya Sharma&lt;/li&gt;
+&lt;li&gt;Prof. Arun Kumar&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;/section&gt;
+
+&lt;section id=&quot;gallery&quot;&gt;
+
+&lt;h2&gt;Event Gallery&lt;/h2&gt;
+
+&lt;img src= &quot;httpslg.jpg&quot; alt=&quot;Science Exhibition&quot;&gt;
+
+&lt;img src=&quot;image1.jpg&quot; alt=&quot;Students Project&quot;&gt;
+
+&lt;/section&gt;
+
+&lt;footer id=&quot;contact&quot;&gt;
+
+&lt;h3&gt;Contact&lt;/h3&gt;
+
+&lt;p&gt;
+National College&lt;br&gt;
+Email: info@nationalcollege.edu&lt;br&gt;
+Phone: 9876543210
+&lt;/p&gt;
+
+&lt;p&gt;© 2026 National College&lt;/p&gt;
+
+&lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+Style1.css
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f2f2f2;
+}
+
+header{
+    background:#1e88e5;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+nav{
+    background:#333;
+    text-align:center;
+    padding:10px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+}
+
+section{
+    background:white;
+    margin:20px;
+    padding:20px;
+    border-radius:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table,th,td{
+    border:1px solid black;
+}
+
+th,td{
+    padding:10px;
+    text-align:center;
+}
+
+img{
+    width:250px;
+    height:170px;
+    margin:10px;
+    border:2px solid gray;
+}
+
+footer{
+    background:#1e88e5;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+Output:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(1)">Copy program text</button></div>
+</section><section class="program" id="p2" data-search="design a responsive layout using css (flexbox &amp; grid) 2. design a responsive layout using css (flexbox &amp; grid)
+a. create a webpage layout with a header, sidebar, content area, and footer using
+css flexbox and css grid.
+b. apply the css box model, spacing, and alignment properly.
+lab2.html:
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;responsive layout&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;container&quot;&gt;">
+<div class="program-head"><div><span class="num">PROGRAM 02</span><h2>Design a Responsive Layout using CSS (Flexbox &amp; Grid)</h2></div><button class="copy" onclick="copyProgram(2)">Copy all</button></div>
+<pre id="code2"><code>2. Design a Responsive Layout using CSS (Flexbox &amp; Grid)
+a. Create a webpage layout with a header, sidebar, content area, and footer using
+CSS Flexbox and CSS Grid.
+b. Apply the CSS box model, spacing, and alignment properly.
+Lab2.html:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Responsive Layout&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;container&quot;&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;The National College, Jayanagar&lt;/h1&gt;
+        &lt;p&gt;V Semester BCA - Front-End Design Lab&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;aside&gt;
+        &lt;h2&gt;Menu&lt;/h2&gt;
+
+        &lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;About&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;Courses&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;Gallery&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;
+
+    &lt;/aside&gt;
+
+    &lt;main&gt;
+
+        &lt;h2&gt;Welcome&lt;/h2&gt;
+
+        &lt;p&gt;
+            This webpage demonstrates a simple responsive layout
+            using CSS Grid and Flexbox.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;cards&quot;&gt;
+
+              &lt;div class=&quot;card&quot;&gt;
+                  &lt;h3&gt;HTML&lt;/h3&gt;
+
+                  &lt;p&gt;Structure of Web Pages&lt;/p&gt;
+              &lt;/div&gt;
+
+              &lt;div class=&quot;card&quot;&gt;
+                  &lt;h3&gt;CSS&lt;/h3&gt;
+                  &lt;p&gt;Styling and Layout Design&lt;/p&gt;
+              &lt;/div&gt;
+
+              &lt;div class=&quot;card&quot;&gt;
+                  &lt;h3&gt;JavaScript&lt;/h3&gt;
+                  &lt;p&gt;Interactive Web Applications&lt;/p&gt;
+              &lt;/div&gt;
+
+          &lt;/div&gt;
+
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;© 2026 The National College, Jayanagar&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+style.css
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    margin: 0;
+}
+
+/* Header */
+header {
+    background: blue;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Sidebar */
+aside {
+    background: lightgray;
+    width: 20%;
+    float: left;
+
+    padding: 15px;
+    min-height: 350px;
+}
+
+aside a {
+    display: block;
+    text-decoration: none;
+    color: black;
+    padding: 8px;
+}
+
+aside a:hover {
+    background: white;
+}
+
+/* Main Content */
+main {
+    width: 75%;
+    float: right;
+    background: white;
+    padding: 15px;
+}
+
+/* Cards */
+.card {
+    border: 1px solid gray;
+    padding: 10px;
+    margin: 10px 0;
+    background: #e6f2ff;
+}
+
+/* Footer */
+footer {
+    clear: both;
+    background: blue;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+Output:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(2)">Copy program text</button></div>
+</section><section class="program" id="p3" data-search="create a mobile-first responsive webpage 3. create a mobile-first responsive webpage
+a. design a product landing page using the mobile-first approach with css
+media queries.
+b. adjust the layout, font sizes, and element visibility for mobile, tablet, and
+desktop devices.
+
+lab3.html:
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;smart laptop landing page&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style3.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;header&gt;">
+<div class="program-head"><div><span class="num">PROGRAM 03</span><h2>Create a Mobile-First Responsive Webpage</h2></div><button class="copy" onclick="copyProgram(3)">Copy all</button></div>
+<pre id="code3"><code>3. Create a Mobile-First Responsive Webpage
+a. Design a product landing page using the mobile-first approach with CSS
+media queries.
+b. Adjust the layout, font sizes, and element visibility for mobile, tablet, and
+desktop devices.
+
+Lab3.html:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Smart Laptop Landing Page&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style3.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;header&gt;
+    &lt;h1&gt;Tech Store&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;section class=&quot;hero&quot;&gt;
+
+&lt;img src=&quot; &quot; alt=&quot;tech&quot; width=&quot;250px&quot;&gt;
+    &lt;div class=&quot;content&quot;&gt;
+
+        &lt;h2&gt;Smart Laptop X1&lt;/h2&gt;
+
+        &lt;p&gt;
+            Experience high performance, powerful battery life,
+            and a lightweight design for work, study, and entertainment.
+        &lt;/p&gt;
+
+        &lt;button&gt;Buy Now&lt;/button&gt;
+
+    &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;© 2026 Tech Store | Front-End Design Lab&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+Style.css
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f2f2f2;
+}
+
+/* Header */
+header {
+    background-color: blue;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Image */
+.hero img {
+    width: 300px;
+    height: auto;
+}
+
+/* Content */
+
+.content {
+    margin-top: 20px;
+}
+
+.content h2 {
+    color: darkblue;
+}
+
+.content p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Button */
+button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: darkgreen;
+}
+
+/* Footer */
+footer {
+    background-color: blue;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+Output:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(3)">Copy program text</button></div>
+</section><section class="program" id="p4" data-search="build a styled ui using tailwind css (cdn) 4. build a styled ui using tailwind css (cdn)
+a. use the tailwind css cdn to design a responsive card layout.
+b. create reusable ui components such as buttons, cards, and a navigation bar.
+lab4.html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;tailwind css card&lt;/title&gt;
+
+    &lt;!-- tailwind css cdn --&gt;
+    &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body class=&quot;bg-gray-100&quot;&gt;">
+<div class="program-head"><div><span class="num">PROGRAM 04</span><h2>Build a Styled UI using Tailwind CSS (CDN)</h2></div><button class="copy" onclick="copyProgram(4)">Copy all</button></div>
+<pre id="code4"><code>4. Build a Styled UI using Tailwind CSS (CDN)
+a. Use the Tailwind CSS CDN to design a responsive card layout.
+b. Create reusable UI components such as buttons, cards, and a navigation bar.
+Lab4.html
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Tailwind CSS Card&lt;/title&gt;
+
+    &lt;!-- Tailwind CSS CDN --&gt;
+    &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body class=&quot;bg-gray-100&quot;&gt;
+
+    &lt;!-- Navigation Bar --&gt;
+    &lt;nav class=&quot;bg-blue-600 text-white p-4&quot;&gt;
+        &lt;div class=&quot;flex justify-between&quot;&gt;
+            &lt;h1 class=&quot;text-xl font-bold&quot;&gt;Tech Store&lt;/h1&gt;
+            &lt;div&gt;
+                &lt;a href=&quot;#&quot; class=&quot;mr-4&quot;&gt;Home&lt;/a&gt;
+                &lt;a href=&quot;#&quot; class=&quot;mr-4&quot;&gt;Products&lt;/a&gt;
+                &lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+   &lt;!-- Cards --&gt;
+   &lt;div class=&quot;grid md:grid-cols-3 gap-6 p-6&quot;&gt;
+
+        &lt;!-- Card 1 --&gt;
+        &lt;div class=&quot;bg-white p-4 rounded-lg shadow&quot;&gt;
+            &lt;img src=&quot;E:\C drive 25.06.2026\Desktops\SEP Odd Sem\Front End
+Development\Lab Manual\Laptop.jpg&quot; class=&quot;rounded&quot;&gt;
+            &lt;h2 class=&quot;text-lg font-bold mt-3&quot;&gt;Laptop&lt;/h2&gt;
+            &lt;p class=&quot;text-gray-600&quot;&gt;Fast and powerful laptop.&lt;/p&gt;
+            &lt;button class=&quot;bg-blue-600 text-white px-4 py-2 rounded mt-3&quot;&gt;
+                Buy Now
+            &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Card 2 --&gt;
+        &lt;div class=&quot;bg-white p-4 rounded-lg shadow&quot;&gt;
+            &lt;img src=&quot;E:\C drive 25.06.2026\Desktops\SEP Odd Sem\Front End
+Development\Lab Manual\phone.jpg&quot; class=&quot;rounded&quot;&gt;
+            &lt;h2 class=&quot;text-lg font-bold mt-3&quot;&gt;Smartphone&lt;/h2&gt;
+            &lt;p class=&quot;text-gray-600&quot;&gt;Latest Android smartphone.&lt;/p&gt;
+            &lt;button class=&quot;bg-green-600 text-white px-4 py-2 rounded mt-3&quot;&gt;
+                Buy Now
+            &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Card 3 --&gt;
+        &lt;div class=&quot;bg-white p-4 rounded-lg shadow&quot;&gt;
+            &lt;img src=&quot;E:\C drive 25.06.2026\Desktops\SEP Odd Sem\Front End
+Development\Lab Manual\airbuds.jpg&quot; class=&quot;rounded&quot;&gt;
+            &lt;h2 class=&quot;text-lg font-bold mt-3&quot;&gt;Headphones&lt;/h2&gt;
+            &lt;p class=&quot;text-gray-600&quot;&gt;Wireless Bluetooth headphones.&lt;/p&gt;
+            &lt;button class=&quot;bg-purple-600 text-white px-4 py-2 rounded mt-3&quot;&gt;
+                Buy Now
+            &lt;/button&gt;
+        &lt;/div&gt;
+
+   &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+Output:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(4)">Copy program text</button></div>
+</section><section class="program" id="p5" data-search="build a registration form with validation 5. build a registration form with validation
+a. create a registration form with the following input types:
+   •     text
+   •     email
+   •     password
+   •     radio buttons
+   •     checkboxes
+   •     select (drop-down list)
+b. validate the form using javascript by implementing:
+   •     required field validation
+   •     pattern validation
+   •     minimum and maximum length validation
+   •     dynamic error messages
+lab5.html
+&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;registration form&lt;/tit">
+<div class="program-head"><div><span class="num">PROGRAM 05</span><h2>Build a Registration Form with Validation</h2></div><button class="copy" onclick="copyProgram(5)">Copy all</button></div>
+<pre id="code5"><code>5. Build a Registration Form with Validation
+a. Create a registration form with the following input types:
+   •     Text
+   •     Email
+   •     Password
+   •     Radio buttons
+   •     Checkboxes
+   •     Select (Drop-down list)
+b. Validate the form using JavaScript by implementing:
+   •     Required field validation
+   •     Pattern validation
+   •     Minimum and maximum length validation
+   •     Dynamic error messages
+Lab5.html
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Registration Form&lt;/title&gt;
+
+       &lt;style&gt;
+
+         body{
+             font-family:Arial;
+             margin:50px;
+             text-align: center;
+             border:2px solid yellow;
+
+         }
+
+         input, select{
+             margin-bottom:10px;
+             padding:5px;
+             border:2px solid red;
+
+         }
+
+        span{
+            color:red;
+            font-size:14px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;h2&gt;Registration Form&lt;/h2&gt;
+
+&lt;form onsubmit=&quot;return validateForm()&quot;&gt;
+
+Name:&lt;br&gt;
+&lt;input type=&quot;text&quot; id=&quot;name&quot;&gt;
+&lt;span id=&quot;nameError&quot;&gt;&lt;/span&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+Email:&lt;br&gt;
+&lt;input type=&quot;text&quot; id=&quot;email&quot;&gt;
+&lt;span id=&quot;emailError&quot;&gt;&lt;/span&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+Password:&lt;br&gt;
+&lt;input type=&quot;password&quot; id=&quot;password&quot;&gt;
+&lt;span id=&quot;passwordError&quot;&gt;&lt;/span&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+Gender:&lt;br&gt;
+&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;Male&quot;&gt;Male
+
+&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;Female&quot;&gt;Female
+&lt;span id=&quot;genderError&quot;&gt;&lt;/span&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+Hobbies:&lt;br&gt;
+&lt;input type=&quot;checkbox&quot; id=&quot;reading&quot;&gt;Reading
+&lt;input type=&quot;checkbox&quot; id=&quot;sports&quot;&gt;Sports
+&lt;span id=&quot;hobbyError&quot;&gt;&lt;/span&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+Course:&lt;br&gt;
+&lt;select id=&quot;course&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;Select Course&lt;/option&gt;
+    &lt;option&gt;BCA&lt;/option&gt;
+    &lt;option&gt;BSc&lt;/option&gt;
+    &lt;option&gt;BCom&lt;/option&gt;
+&lt;/select&gt;
+&lt;span id=&quot;courseError&quot;&gt;&lt;/span&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;input type=&quot;submit&quot; value=&quot;Register&quot;&gt;
+
+&lt;/form&gt;
+
+&lt;script&gt;
+
+function validateForm(){
+
+   // Clear old messages
+   document.getElementById(&quot;nameError&quot;).innerHTML=&quot;&quot;;
+   document.getElementById(&quot;emailError&quot;).innerHTML=&quot;&quot;;
+   document.getElementById(&quot;passwordError&quot;).innerHTML=&quot;&quot;;
+   document.getElementById(&quot;genderError&quot;).innerHTML=&quot;&quot;;
+   document.getElementById(&quot;hobbyError&quot;).innerHTML=&quot;&quot;;
+   document.getElementById(&quot;courseError&quot;).innerHTML=&quot;&quot;;
+
+   let valid=true;
+
+   let name=document.getElementById(&quot;name&quot;).value;
+   let email=document.getElementById(&quot;email&quot;).value;
+   let password=document.getElementById(&quot;password&quot;).value;
+
+   let gender=document.getElementsByName(&quot;gender&quot;);
+
+   let reading=document.getElementById(&quot;reading&quot;).checked;
+
+   let sports=document.getElementById(&quot;sports&quot;).checked;
+
+   let course=document.getElementById(&quot;course&quot;).value;
+
+    // Name Validation
+    if(name==&quot;&quot;){
+        document.getElementById(&quot;nameError&quot;).innerHTML=&quot; Name is required&quot;;
+        valid=false;
+    }
+    else if(!/^[A-Za-z ]+$/.test(name)){
+        document.getElementById(&quot;nameError&quot;).innerHTML=&quot; Only letters
+allowed&quot;;
+        valid=false;
+    }
+    else if(name.length&lt;3 || name.length&gt;20){
+        document.getElementById(&quot;nameError&quot;).innerHTML=&quot; 3 to 20 characters&quot;;
+        valid=false;
+    }
+
+   // Email Validation
+   if(email==&quot;&quot;){
+       document.getElementById(&quot;emailError&quot;).innerHTML=&quot; Email is required&quot;;
+       valid=false;
+   }
+   else if(!email.includes(&quot;@&quot;)){
+       document.getElementById(&quot;emailError&quot;).innerHTML=&quot; Invalid email&quot;;
+       valid=false;
+   }
+
+    // Password Validation
+    if(password==&quot;&quot;){
+        document.getElementById(&quot;passwordError&quot;).innerHTML=&quot; Password is
+required&quot;;
+        valid=false;
+    }
+    else if(password.length&lt;6 || password.length&gt;12){
+        document.getElementById(&quot;passwordError&quot;).innerHTML=&quot; 6 to 12
+characters&quot;;
+        valid=false;
+    }
+
+   // Gender Validation
+   if(!gender[0].checked &amp;&amp; !gender[1].checked){
+       document.getElementById(&quot;genderError&quot;).innerHTML=&quot; Select gender&quot;;
+       valid=false;
+   }
+
+   // Checkbox Validation
+
+    if(!reading &amp;&amp; !sports){
+        document.getElementById(&quot;hobbyError&quot;).innerHTML=&quot; Select one hobby&quot;;
+        valid=false;
+    }
+
+    // Course Validation
+    if(course==&quot;&quot;){
+        document.getElementById(&quot;courseError&quot;).innerHTML=&quot; Select course&quot;;
+        valid=false;
+    }
+
+    return valid;
+}
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+Output:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(5)">Copy program text</button></div>
+</section><section class="program" id="p6" data-search="build a calculator using javascript and enhance features 6. build a calculator using javascript and enhance features
+a. create a calculator to perform basic arithmetic operations:
+   •     addition (+)
+   •     subtraction (−)
+   •     multiplication (×)
+   •     division (÷)
+b. enhance the calculator with the following features:
+   •     keyboard input support
+   •     error handling for divide-by-zero
+   •     clear and reset functionality
+
+calculator.html
+&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;simple calculator&lt;/title&gt;
+
+       &lt;style&gt;
+           ">
+<div class="program-head"><div><span class="num">PROGRAM 06</span><h2>Build a Calculator using JavaScript and Enhance Features</h2></div><button class="copy" onclick="copyProgram(6)">Copy all</button></div>
+<pre id="code6"><code>6. Build a Calculator using JavaScript and Enhance Features
+a. Create a calculator to perform basic arithmetic operations:
+   •     Addition (+)
+   •     Subtraction (−)
+   •     Multiplication (×)
+   •     Division (÷)
+b. Enhance the calculator with the following features:
+   •     Keyboard input support
+   •     Error handling for divide-by-zero
+   •     Clear and Reset functionality
+
+Calculator.html
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Simple Calculator&lt;/title&gt;
+
+       &lt;style&gt;
+           body{
+               font-family: Arial;
+               text-align: center;
+               margin-top: 100px;
+           }
+
+         input, select, button{
+             padding:10px;
+             margin:5px;
+             font-size:18px;
+         }
+
+         h2{
+            color:blue;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;h2&gt;Simple Calculator&lt;/h2&gt;
+
+&lt;input type=&quot;number&quot; id=&quot;num1&quot; placeholder=&quot;First Number&quot;&gt;
+
+&lt;select id=&quot;operator&quot;&gt;
+    &lt;option value=&quot;+&quot;&gt;+&lt;/option&gt;
+    &lt;option value=&quot;-&quot;&gt;-&lt;/option&gt;
+    &lt;option value=&quot;*&quot;&gt;×&lt;/option&gt;
+    &lt;option value=&quot;/&quot;&gt;÷&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;input type=&quot;number&quot; id=&quot;num2&quot; placeholder=&quot;Second Number&quot;&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;button onclick=&quot;calculate()&quot;&gt;Calculate&lt;/button&gt;
+&lt;button onclick=&quot;clearData()&quot;&gt;Clear&lt;/button&gt;
+
+&lt;h3 id=&quot;result&quot;&gt;Result:&lt;/h3&gt;
+
+&lt;script&gt;
+
+function calculate(){
+
+   let a = Number(document.getElementById(&quot;num1&quot;).value);
+   let b = Number(document.getElementById(&quot;num2&quot;).value);
+   let op = document.getElementById(&quot;operator&quot;).value;
+   let ans;
+
+   if(op == &quot;+&quot;)
+       ans = a + b;
+
+   else if(op == &quot;-&quot;)
+
+          ans = a - b;
+
+      else if(op == &quot;*&quot;)
+          ans = a * b;
+
+      else if(op == &quot;/&quot;){
+
+          if(b == 0){
+              alert(&quot;Cannot divide by zero&quot;);
+              return;
+          }
+
+          ans = a / b;
+      }
+
+      document.getElementById(&quot;result&quot;).innerHTML = &quot;Result: &quot; + ans;
+}
+
+function clearData(){
+
+      document.getElementById(&quot;num1&quot;).value = &quot;&quot;;
+      document.getElementById(&quot;num2&quot;).value = &quot;&quot;;
+      document.getElementById(&quot;result&quot;).innerHTML = &quot;Result:&quot;;
+}
+
+document.addEventListener(&quot;keydown&quot;, function(event){
+
+      if(event.key == &quot;Enter&quot;){
+          calculate();
+      }
+
+      if(event.key == &quot;Escape&quot;){
+          clearData();
+      }
+
+});
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+Output:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(6)">Copy program text</button></div>
+</section><section class="program" id="p7" data-search="implement dom manipulation for a dynamic ui 7. implement dom manipulation for a dynamic ui
+a. create a task management application where users can add, edit, and delete
+tasks using javascript queryselector().
+b. dynamically update styles and content based on user interactions.
+
+&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;task management&lt;/title&gt;
+
+  &lt;style&gt;
+    body {
+         text-align: center;
+         margin-top: 200px;
+    }
+
+    input,
+    button,
+
+    ul {
+        padding: 15px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h2&gt;task management appl">
+<div class="program-head"><div><span class="num">PROGRAM 07</span><h2>Implement DOM Manipulation for a Dynamic UI</h2></div><button class="copy" onclick="copyProgram(7)">Copy all</button></div>
+<pre id="code7"><code>7. Implement DOM Manipulation for a Dynamic UI
+a. Create a task management application where users can add, edit, and delete
+tasks using JavaScript querySelector().
+b. Dynamically update styles and content based on user interactions.
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Task Management&lt;/title&gt;
+
+  &lt;style&gt;
+    body {
+         text-align: center;
+         margin-top: 200px;
+    }
+
+    input,
+    button,
+
+    ul {
+        padding: 15px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h2&gt;Task Management Application&lt;/h2&gt;
+  &lt;input id=&quot;taskInput&quot; placeholder=&quot;Enter task&quot;&gt;
+  &lt;button id=&quot;addBtn&quot;&gt;Add Task&lt;/button&gt;
+
+  &lt;ul id=&quot;taskList&quot;&gt;&lt;/ul&gt;
+
+  &lt;script&gt;
+    // Select elements
+    let input = document.querySelector(&quot;#taskInput&quot;);
+    let button = document.querySelector(&quot;#addBtn&quot;);
+    let list = document.querySelector(&quot;#taskList&quot;);
+
+    // Add Task
+    button.addEventListener(&quot;click&quot;, function () {
+
+        let task = input.value;
+
+        if (task == &quot;&quot;) {
+           alert(&quot;Enter a task&quot;);
+
+         return;
+     }
+
+     // Create list item
+     let li = document.createElement(&quot;li&quot;);
+
+     li.innerHTML = task +
+         &quot; &lt;button&gt;Edit&lt;/button&gt;&quot; +
+         &quot; &lt;button&gt;Delete&lt;/button&gt;&quot;;
+
+     list.appendChild(li);
+
+     // Edit button
+     li.querySelector(&quot;button&quot;).addEventListener(&quot;click&quot;, function () {
+
+         let newTask = prompt(&quot;Edit task:&quot;, task);
+
+         if (newTask != &quot;&quot;) {
+             li.firstChild.textContent = newTask + &quot; &quot;;
+         }
+     });
+
+     // Delete button
+     li.querySelectorAll(&quot;button&quot;)[1].addEventListener(&quot;click&quot;, function () {
+         li.remove();
+     });
+
+         // Clear input
+         input.value = &quot;&quot;;
+       });
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+OutPut:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(7)">Copy program text</button></div>
+</section><section class="program" id="p8" data-search="fetch and display api data with error handling 8. fetch and display api data with error handling
+a. fetch data from a public api (such as users or posts) using the javascript
+fetch api.
+b. display the fetched data in a table with:
+   •    loading indicator
+   •    error message if the api request fails
+        index.html
+app.js
+
+import react, { usestate, useeffect } from &quot;react&quot;;
+import &quot;./app.css&quot;;
+
+function app() {
+
+ const [students, setstudents] = usestate([]);
+ const [loading, setloading] = usestate(true);
+ const [error, seterror] = uses">
+<div class="program-head"><div><span class="num">PROGRAM 08</span><h2>Fetch and Display API Data with Error Handling</h2></div><button class="copy" onclick="copyProgram(8)">Copy all</button></div>
+<pre id="code8"><code>8. Fetch and Display API Data with Error Handling
+a. Fetch data from a public API (such as Users or Posts) using the JavaScript
+Fetch API.
+b. Display the fetched data in a table with:
+   •    Loading indicator
+   •    Error message if the API request fails
+        index.html
+App.js
+
+import React, { useState, useEffect } from &quot;react&quot;;
+import &quot;./App.css&quot;;
+
+function App() {
+
+ const [students, setStudents] = useState([]);
+ const [loading, setLoading] = useState(true);
+ const [error, setError] = useState(&quot;&quot;);
+
+ useEffect(() =&gt; {
+
+  fetch(&quot;/student.json&quot;)
+
+   .then(response =&gt; {
+
+     if (!response.ok) {
+         throw new Error(&quot;Failed to load student data&quot;);
+     }
+
+     return response.json();
+   })
+
+   .then(data =&gt; {
+     setStudents(data);
+     setLoading(false);
+   })
+
+   .catch(() =&gt; {
+    setError(&quot;Error: Unable to load student data.&quot;);
+    setLoading(false);
+   });
+
+}, []);
+
+return (
+ &lt;div className=&quot;container&quot;&gt;
+
+   &lt;h2&gt;Student Details&lt;/h2&gt;
+
+   {loading &amp;&amp; &lt;p&gt;Loading...&lt;/p&gt;}
+
+   {error &amp;&amp; &lt;p className=&quot;error&quot;&gt;{error}&lt;/p&gt;}
+
+   {!loading &amp;&amp; !error &amp;&amp; (
+    &lt;table&gt;
+      &lt;thead&gt;
+          &lt;tr&gt;
+           &lt;th&gt;Register No&lt;/th&gt;
+           &lt;th&gt;Name&lt;/th&gt;
+           &lt;th&gt;Course&lt;/th&gt;
+           &lt;th&gt;Marks&lt;/th&gt;
+          &lt;/tr&gt;
+      &lt;/thead&gt;
+
+              &lt;tbody&gt;
+
+               {students.map(student =&gt; (
+                &lt;tr key={student.registerNo}&gt;
+                 &lt;td&gt;{student.registerNo}&lt;/td&gt;
+                 &lt;td&gt;{student.name}&lt;/td&gt;
+                 &lt;td&gt;{student.course}&lt;/td&gt;
+                 &lt;td&gt;{student.marks}&lt;/td&gt;
+                &lt;/tr&gt;
+               ))}
+
+              &lt;/tbody&gt;
+          &lt;/table&gt;
+         )}
+
+     &lt;/div&gt;
+    );
+}
+
+export default App;
+
+student.json
+
+[
+          {
+                     &quot;registerNo&quot;: &quot;BCA001&quot;,
+                     &quot;name&quot;: &quot;Arun&quot;,
+                     &quot;course&quot;: &quot;BCA&quot;,
+
+          &quot;marks&quot;: 85
+    },
+    {
+          &quot;registerNo&quot;: &quot;BCA002&quot;,
+          &quot;name&quot;: &quot;Priya&quot;,
+          &quot;course&quot;: &quot;BCA&quot;,
+          &quot;marks&quot;: 90
+    },
+    {
+          &quot;registerNo&quot;: &quot;BCA003&quot;,
+          &quot;name&quot;: &quot;Rahul&quot;,
+          &quot;course&quot;: &quot;BCA&quot;,
+          &quot;marks&quot;: 78
+    },
+    {
+    &quot;registerNo&quot;: &quot;BCA004&quot;,
+          &quot;name&quot;: &quot;Divya&quot;,
+          &quot;course&quot;: &quot;BCA&quot;,
+          &quot;marks&quot;: 88
+    }
+]
+Output:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(8)">Copy program text</button></div>
+</section><section class="program" id="p9" data-search="convert a static html page into react components (using cdn) 9. convert a static html page into react components (using cdn)
+a. convert an existing html webpage into reusable react components using
+the react cdn.
+b. use react props and the usestate hook to display dynamic data.
+app.js
+
+import react, { usestate } from &quot;react&quot;;
+import &quot;./app.css&quot;;
+
+function header() {
+  return &lt;h1&gt;student information&lt;/h1&gt;;
+}
+
+function studentcard(props) {
+ return (
+  &lt;div classname=&quot;card&quot;&gt;
+    &lt;h2&gt;{props.name}&lt;/h2&gt;
+
+          &lt;p&gt;register no: {props.registerno}&lt;/p&gt;
+
+        ">
+<div class="program-head"><div><span class="num">PROGRAM 09</span><h2>Convert a Static HTML Page into React Components (Using CDN)</h2></div><button class="copy" onclick="copyProgram(9)">Copy all</button></div>
+<pre id="code9"><code>9. Convert a Static HTML Page into React Components (Using CDN)
+a. Convert an existing HTML webpage into reusable React components using
+the React CDN.
+b. Use React Props and the useState Hook to display dynamic data.
+App.js
+
+import React, { useState } from &quot;react&quot;;
+import &quot;./App.css&quot;;
+
+function Header() {
+  return &lt;h1&gt;Student Information&lt;/h1&gt;;
+}
+
+function StudentCard(props) {
+ return (
+  &lt;div className=&quot;card&quot;&gt;
+    &lt;h2&gt;{props.name}&lt;/h2&gt;
+
+          &lt;p&gt;Register No: {props.registerNo}&lt;/p&gt;
+
+         &lt;p&gt;Course: {props.course}&lt;/p&gt;
+
+         &lt;p&gt;Marks: {props.marks}&lt;/p&gt;
+     &lt;/div&gt;
+    );
+}
+
+function App() {
+    const [marks, setMarks] = useState(85);
+
+const increaseMarks = () =&gt; {
+    setMarks(marks + 5);
+};
+
+return (
+    &lt;div&gt;
+     &lt;Header /&gt;
+
+     &lt;StudentCard
+      name=&quot;Arun&quot;
+      registerNo=&quot;BCA001&quot;
+      course=&quot;BCA&quot;
+      marks={marks}
+     /&gt;
+
+     &lt;button onClick={increaseMarks}&gt;
+      Increase Marks
+       &lt;/button&gt;
+      &lt;/div&gt;
+    );
+}
+
+export default App;
+
+Output:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(9)">Copy program text</button></div>
+</section><section class="program" id="p10" data-search="build a mini dashboard using react 10. build a mini dashboard using react
+a. create a dashboard consisting of:
+   •   navigation bar
+   •   sidebar
+   •   content cards
+b. display dynamic data using either a public api or a static json file and
+manage the application state.
+
+app.js
+
+import { useeffect, usestate } from &quot;react&quot;;
+import &quot;./app.css&quot;;
+
+function navbar() {
+  return (
+     &lt;nav&gt;
+       &lt;h2&gt;student dashboard&lt;/h2&gt;
+     &lt;/nav&gt;
+  );
+}
+
+function sidebar() {
+  return (
+     &lt;aside&gt;
+       &lt;h3&gt;menu&lt;/h3&gt;
+       &lt;p&gt;dashboard&lt;/p&gt;">
+<div class="program-head"><div><span class="num">PROGRAM 10</span><h2>Build a Mini Dashboard using React</h2></div><button class="copy" onclick="copyProgram(10)">Copy all</button></div>
+<pre id="code10"><code>10. Build a Mini Dashboard using React
+a. Create a dashboard consisting of:
+   •   Navigation Bar
+   •   Sidebar
+   •   Content Cards
+b. Display dynamic data using either a public API or a static JSON file and
+manage the application state.
+
+App.js
+
+import { useEffect, useState } from &quot;react&quot;;
+import &quot;./App.css&quot;;
+
+function Navbar() {
+  return (
+     &lt;nav&gt;
+       &lt;h2&gt;Student Dashboard&lt;/h2&gt;
+     &lt;/nav&gt;
+  );
+}
+
+function Sidebar() {
+  return (
+     &lt;aside&gt;
+       &lt;h3&gt;Menu&lt;/h3&gt;
+       &lt;p&gt;Dashboard&lt;/p&gt;
+       &lt;p&gt;Students&lt;/p&gt;
+       &lt;p&gt;Courses&lt;/p&gt;
+     &lt;/aside&gt;
+  );
+}
+
+function App() {
+
+  const [students, setStudents] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() =&gt; {
+
+     fetch(&quot;/student.json&quot;)
+        .then(response =&gt; response.json())
+        .then(data =&gt; {
+           setStudents(data);
+           setLoading(false);
+        })
+        .catch(error =&gt; {
+           console.log(error);
+
+           setLoading(false);
+        });
+
+  }, []);
+
+  return (
+     &lt;&gt;
+       &lt;Navbar /&gt;
+
+        &lt;div className=&quot;layout&quot;&gt;
+
+            &lt;Sidebar /&gt;
+
+            &lt;main&gt;
+
+                &lt;h2&gt;Student Details&lt;/h2&gt;
+
+                {loading ? (
+                  &lt;p&gt;Loading...&lt;/p&gt;
+                ):(
+
+                  &lt;div className=&quot;cards&quot;&gt;
+
+                    {students.map(student =&gt; (
+
+                   &lt;div className=&quot;card&quot;
+key={student.registerNo}&gt;
+
+                                &lt;h3&gt;{student.name}&lt;/h3&gt;
+
+                                &lt;p&gt;
+                                  Register No: {student.registerNo}
+                                &lt;/p&gt;
+
+                                &lt;p&gt;
+                           Course: {student.course}
+                         &lt;/p&gt;
+
+                         &lt;p&gt;
+                           Marks: {student.marks}
+                         &lt;/p&gt;
+
+                    &lt;/div&gt;
+
+                  ))}
+
+                &lt;/div&gt;
+
+           )}
+
+         &lt;/main&gt;
+
+     &lt;/div&gt;
+   &lt;/&gt;
+
+    );
+}
+
+export default App;
+
+App.css
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f2f2f2;
+}
+
+nav {
+    background: #333;
+    color: white;
+    padding: 15px;
+}
+
+.layout {
+    display: flex;
+}
+
+aside {
+    width: 200px;
+    min-height: 100vh;
+    background: #ddd;
+    padding: 20px;
+
+}
+
+main {
+    padding: 25px;
+    flex: 1;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    width: 220px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+Student.json
+
+[
+    {
+        &quot;registerNo&quot;: &quot;BCA001&quot;,
+        &quot;name&quot;: &quot;Arun&quot;,
+        &quot;course&quot;: &quot;BCA&quot;,
+        &quot;marks&quot;: 85
+
+ },
+ {
+      &quot;registerNo&quot;: &quot;BCA002&quot;,
+      &quot;name&quot;: &quot;Priya&quot;,
+      &quot;course&quot;: &quot;BCA&quot;,
+      &quot;marks&quot;: 90
+ },
+ {
+      &quot;registerNo&quot;: &quot;BCA003&quot;,
+      &quot;name&quot;: &quot;Rahul&quot;,
+      &quot;course&quot;: &quot;BCA&quot;,
+      &quot;marks&quot;: 78
+ }
+]
+OUTPUT:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(10)">Copy program text</button></div>
+</section><section class="program" id="p11" data-search="solve ui problems using ai with minimal prompts program no. 11
+11. solve ui problems using ai with minimal prompts
+a. given a broken user interface (layout or styling issue), use ai assistance to
+identify and fix the problem.
+b. reduce the prompt size step-by-step while documenting the improvements
+achieved through prompt refinement.
+program no. 11
+solve ui problems using ai with minimal prompts
+aim:
+to identify and fix errors in a student registration form using ai assistance and
+reduce prompt size step by step.
+software required:
+html, java">
+<div class="program-head"><div><span class="num">PROGRAM 11</span><h2>Solve UI Problems using AI with Minimal Prompts</h2></div><button class="copy" onclick="copyProgram(11)">Copy all</button></div>
+<pre id="code11"><code>PROGRAM NO. 11
+11. Solve UI Problems using AI with Minimal Prompts
+a. Given a broken user interface (layout or styling issue), use AI assistance to
+identify and fix the problem.
+b. Reduce the prompt size step-by-step while documenting the improvements
+achieved through prompt refinement.
+PROGRAM NO. 11
+SOLVE UI PROBLEMS USING AI WITH MINIMAL PROMPTS
+Aim:
+To identify and fix errors in a Student Registration Form using AI assistance and
+reduce prompt size step by step.
+Software Required:
+HTML, JavaScript, Web Browser and AI Tool.
+Procedure:
+Step 1: Create a broken Student Registration Form using HTML and JavaScript
+and save it as BrokenUI.html.
+Step 2: Introduce errors such as incorrect field order, misplaced labels, missing
+validation and an incorrect submit button.
+Step 3: Run the program in a web browser and observe the errors by submitting
+the form without entering any details.
+Step 4: Enter the following prompt in an AI tool:
+Prompt 1: “Fix the Student Registration Form layout and add validation for
+name, email, age, gender and course. Use HTML and JavaScript only.”
+Step 5: Reduce the prompt size and generate the corrected code again.
+Prompt 2: “Fix the form order and validate all fields.”
+Step 6: Reduce the prompt further.
+Prompt 3: “Fix form and add validation.”
+Step 7: Compare the outputs generated by the three prompts and check whether
+the layout and validation requirements are satisfied.
+Step 8: Save the final corrected program as FixedUI.html and run it in a
+browser.
+
+Step 9: Test the form using empty fields, invalid email, invalid age, missing
+gender, missing course and valid details.
+Step 10: Verify that error messages appear for invalid inputs and a success
+message appears only when all validation checks pass.
+Result:
+The broken Student Registration Form was corrected using AI assistance. Form
+validation was implemented, and prompt size was reduced step by step to study
+the improvements and limitations of minimal prompting.
+
+BrokenUI.html
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Broken Student Registration&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Student Registration Form&lt;/h2&gt;
+
+&lt;form id=&quot;register&quot;&gt;
+
+  &lt;input type=&quot;text&quot; id=&quot;course&quot;&gt;
+  &lt;label&gt;Course&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;text&quot; id=&quot;email&quot;&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;input type=&quot;text&quot; id=&quot;name&quot;&gt;
+
+    &lt;label&gt;Student Name&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;Gender&lt;/label&gt;
+    &lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;Male&quot;&gt; Male
+    &lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;Female&quot;&gt; Female&lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;Age&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;age&quot;&gt;&lt;br&gt;&lt;br&gt;
+
+    &lt;button type=&quot;button&quot; onclick=&quot;submitForm()&quot;&gt;Click&lt;/button&gt;
+
+&lt;/form&gt;
+
+&lt;p id=&quot;message&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+function submitForm() {
+    document.getElementById(&quot;message&quot;).innerHTML =
+      &quot;Registration Successful!&quot;;
+}
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+Correct program
+
+&lt;!DOCTYPE html&gt;
+
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Student Registration Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Student Registration Form&lt;/h2&gt;
+
+&lt;form id=&quot;register&quot;&gt;
+
+  &lt;label for=&quot;name&quot;&gt;Student Name:&lt;/label&gt;&lt;br&gt;
+  &lt;input type=&quot;text&quot; id=&quot;name&quot; required&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;&lt;br&gt;
+  &lt;input type=&quot;email&quot; id=&quot;email&quot; required&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for=&quot;age&quot;&gt;Age:&lt;/label&gt;&lt;br&gt;
+  &lt;input type=&quot;number&quot; id=&quot;age&quot; min=&quot;17&quot; max=&quot;60&quot; required&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label&gt;Gender:&lt;/label&gt;&lt;br&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;Male&quot; required&gt; Male
+  &lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;Female&quot;&gt; Female
+  &lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;Other&quot;&gt; Other
+  &lt;br&gt;&lt;br&gt;
+
+  &lt;label for=&quot;course&quot;&gt;Select Course:&lt;/label&gt;&lt;br&gt;
+
+  &lt;select id=&quot;course&quot; required&gt;
+    &lt;option value=&quot;&quot;&gt;-- Select Course --&lt;/option&gt;
+    &lt;option value=&quot;BCA&quot;&gt;BCA&lt;/option&gt;
+    &lt;option value=&quot;Data Science&quot;&gt;Data Science&lt;/option&gt;
+    &lt;option value=&quot;BSc Computer Science&quot;&gt;BSc Computer Science&lt;/option&gt;
+  &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+  &lt;button type=&quot;reset&quot;&gt;Clear&lt;/button&gt;
+
+&lt;/form&gt;
+
+&lt;p id=&quot;message&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+document.getElementById(&quot;register&quot;).addEventListener(&quot;submit&quot;,
+  function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById(&quot;name&quot;).value.trim();
+    const email = document.getElementById(&quot;email&quot;).value.trim();
+    const age = Number(document.getElementById(&quot;age&quot;).value);
+    const course = document.getElementById(&quot;course&quot;).value;
+    const gender = document.querySelector(
+         &#x27;input[name=&quot;gender&quot;]:checked&#x27;
+    );
+
+   const message = document.getElementById(&quot;message&quot;);
+
+   if (name.length &lt; 3) {
+       message.textContent =
+         &quot;Name must contain at least 3 characters.&quot;;
+       return;
+   }
+
+   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+       message.textContent = &quot;Enter a valid email address.&quot;;
+       return;
+   }
+
+   if (age &lt; 17 || age &gt; 60) {
+       message.textContent = &quot;Age must be between 17 and 60.&quot;;
+       return;
+   }
+
+   if (!gender) {
+       message.textContent = &quot;Please select your gender.&quot;;
+       return;
+   }
+
+   if (course === &quot;&quot;) {
+       message.textContent = &quot;Please select a course.&quot;;
+       return;
+   }
+
+         message.textContent =
+           &quot;Registration successful for &quot; + name + &quot;!&quot;;
+
+         this.reset();
+     }
+);
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+Output1:                   Vs                             Output 2:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(11)">Copy program text</button></div>
+</section><section class="program" id="p12" data-search="deploy a production-ready frontend application 12.deploy a production-ready frontend application
+a. build a complete frontend application using react with api integration.
+b. use git for version control and deploy the application using vercel or netlify.
+c. submit the following:
+   •   live deployed application link
+   •   github code repository link
+   •   ai prompts used during development and the improvements made
+aim:
+to develop a react frontend application with api integration, upload the source
+code to github, and deploy the applicatio">
+<div class="program-head"><div><span class="num">PROGRAM 12</span><h2>Deploy a Production-Ready Frontend Application</h2></div><button class="copy" onclick="copyProgram(12)">Copy all</button></div>
+<pre id="code12"><code>12.DEPLOY A PRODUCTION-READY FRONTEND APPLICATION
+a. Build a complete frontend application using React with API integration.
+b. Use Git for version control and deploy the application using Vercel or Netlify.
+c. Submit the following:
+   •   Live deployed application link
+   •   GitHub code repository link
+   •   AI prompts used during development and the improvements made
+Aim:
+To develop a React frontend application with API integration, upload the source
+code to GitHub, and deploy the application using Vercel.
+Software Required:
+Visual Studio Code, Node.js, React, Git, GitHub and Vercel.
+Procedure:
+   1. Create a React project and open it in Visual Studio Code.
+   2. Develop a Student Dashboard using React components such as Navbar,
+      Sidebar and Student Details.
+   3. Use useState and useEffect hooks to manage the application state and
+      load student data.
+   4. Create a student.json file containing student details and retrieve the data
+      using the Fetch API.
+   5. Display the student details using React components and CSS styling.
+   6. Run the application using npm run dev and test its functionality in a web
+      browser.
+   7. Initialize Git using the command git init.
+   8. Add the project files using git add . and commit the changes using git
+      commit -m &quot;Initial React application&quot;.
+   9. Create a GitHub repository and connect it to the local project.
+   10.Upload the source code to GitHub using git push -u origin main.
+   11.Sign in to Vercel using GitHub and import the project repository.
+   12.Click Deploy and wait for the deployment to complete.
+
+    13.Open the live application URL and verify that the student details are
+       displayed correctly.
+    14.Record the live application link, GitHub repository link, AI prompts used
+       and improvements made.
+Output:
+Live Application URL: https://react-student-omega.vercel.app/
+GitHub Repository URL: https://github.com/murali123-M/react-student
+
+App.js
+
+import { useEffect, useState } from &quot;react&quot;;
+import &quot;./App.css&quot;;
+
+function Navbar() {
+    return (
+         &lt;nav&gt;
+           &lt;h2&gt;Student Dashboard&lt;/h2&gt;
+         &lt;/nav&gt;
+    );
+}
+
+function Sidebar() {
+    return (
+         &lt;aside&gt;
+           &lt;h3&gt;Menu&lt;/h3&gt;
+           &lt;p&gt;Dashboard&lt;/p&gt;
+           &lt;p&gt;Students&lt;/p&gt;
+           &lt;p&gt;Courses&lt;/p&gt;
+         &lt;/aside&gt;
+
+    );
+}
+
+function App() {
+
+    const [students, setStudents] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() =&gt; {
+
+         fetch(&quot;/student.json&quot;)
+           .then(response =&gt; response.json())
+           .then(data =&gt; {
+                setStudents(data);
+                setLoading(false);
+           })
+           .catch(error =&gt; {
+                console.log(error);
+                setLoading(false);
+           });
+
+    }, []);
+
+    return (
+         &lt;&gt;
+           &lt;Navbar /&gt;
+
+     &lt;div className=&quot;layout&quot;&gt;
+
+       &lt;Sidebar /&gt;
+
+       &lt;main&gt;
+
+         &lt;h2&gt;Student Details&lt;/h2&gt;
+
+         {loading ? (
+           &lt;p&gt;Loading...&lt;/p&gt;
+         ):(
+
+           &lt;div className=&quot;cards&quot;&gt;
+
+                {students.map(student =&gt; (
+
+                  &lt;div className=&quot;card&quot; key={student.registerNo}&gt;
+
+                     &lt;h3&gt;{student.name}&lt;/h3&gt;
+
+                     &lt;p&gt;
+                        Register No: {student.registerNo}
+                     &lt;/p&gt;
+
+                     &lt;p&gt;
+                        Course: {student.course}
+                     &lt;/p&gt;
+
+                                &lt;p&gt;
+                                  Marks: {student.marks}
+                                &lt;/p&gt;
+
+                           &lt;/div&gt;
+
+                         ))}
+
+                       &lt;/div&gt;
+
+                  )}
+
+                &lt;/main&gt;
+
+            &lt;/div&gt;
+          &lt;/&gt;
+     );
+}
+
+export default App;
+
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    padding: 30px;
+}
+
+nav {
+    background: #333;
+    color: white;
+    padding: 15px;
+}
+
+.layout {
+    display: flex;
+}
+
+aside {
+    width: 200px;
+    min-height: 100vh;
+    background: #ddd;
+    padding: 20px;
+}
+
+main {
+    padding: 25px;
+    flex: 1;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+}
+
+.card {
+    background: white;
+    width: 220px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+[
+    {
+         &quot;registerNo&quot;: &quot;BCA001&quot;,
+         &quot;name&quot;: &quot;Arun&quot;,
+         &quot;course&quot;: &quot;BCA&quot;,
+         &quot;marks&quot;: 85
+    },
+    {
+         &quot;registerNo&quot;: &quot;BCA002&quot;,
+         &quot;name&quot;: &quot;Priya&quot;,
+         &quot;course&quot;: &quot;BCA&quot;,
+         &quot;marks&quot;: 90
+    },
+    {
+         &quot;registerNo&quot;: &quot;BCA003&quot;,
+         &quot;name&quot;: &quot;Rahul&quot;,
+         &quot;course&quot;: &quot;BCA&quot;,
+         &quot;marks&quot;: 78
+
+    }
+]
+
+Output:</code></pre>
+<div class="foot"><span>Source: Frontend Design Lab PDF</span><button class="copy small" onclick="copyProgram(12)">Copy program text</button></div>
+</section></div><div class="empty" id="empty">No matching programs found.</div></main><div class="status" id="status">Copied!</div><script>
+function notify(t){let s=document.getElementById('status');s.textContent=t;s.style.display='block';setTimeout(()=>s.style.display='none',1800)}
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}notify('Copied to clipboard')}
+function copyProgram(n){copyText(document.querySelector('#code'+n).innerText)}
+function copyAll(){copyText([...document.querySelectorAll('.program')].map(x=>x.querySelector('pre').innerText).join('
+
+'+'='.repeat(70)+'
+
+'))}
+function expandAll(open){document.querySelectorAll('.program pre').forEach(p=>p.style.display=open?'block':'none')}
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();let shown=0;document.querySelectorAll('.program').forEach(p=>{let yes=p.innerText.toLowerCase().includes(q);p.hidden=!yes;if(yes)shown++});document.getElementById('empty').style.display=shown?'none':'block'});
+</script></body></html>
