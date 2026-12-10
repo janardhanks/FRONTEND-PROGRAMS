@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backend Development Lab Programs</title>
+<style>
+:root{--bg:#090d16;--panel:#111827;--panel2:#0d1422;--text:#eef2ff;--muted:#9aa8bd;--accent:#55a6ff;--line:#26354a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142b49 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,Arial,sans-serif}
+header{padding:54px 20px 35px;text-align:center;border-bottom:1px solid var(--line)}.eyebrow{color:#70b7ff;font-weight:700;letter-spacing:2px;font-size:12px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:12px 0}header p{color:var(--muted);max-width:680px;margin:12px auto}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 70px}.notice{background:#14243a;border:1px solid #284c70;border-radius:12px;padding:15px 18px;color:#cfe5ff;margin-bottom:22px}.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--text);font:inherit}.count{color:var(--muted);align-self:center}.program{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}.program-head{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:19px 20px}.number{color:#71baff;font-size:11px;font-weight:800;letter-spacing:1.5px}h2{font-size:19px;margin:3px 0 8px}.tag{font-size:10px;color:#b6c9e2;border:1px solid #34465e;padding:3px 8px;border-radius:20px}button{cursor:pointer;border:1px solid #35618e;background:#163455;color:#d9edff;border-radius:8px;padding:9px 13px;font-weight:650}button:hover{background:#204a75}.code-area{border-top:1px solid var(--line)}.code-toolbar{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#0a111d;color:var(--muted);font-size:12px}pre{margin:0;padding:18px;overflow:auto;background:#080d16;color:#d7e4f7;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}code{white-space:pre}.hidden{display:none!important}.guide{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.guide h2{margin-top:0}.guide li{margin:7px 0;color:#c6d2e3}.guide code{background:#202d40;padding:2px 6px;border-radius:5px;color:#cce4ff}footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:600px){.program-head{align-items:flex-start}h2{font-size:16px}.toggle{white-space:nowrap}pre{font-size:12px}}
+</style></head><body>
+<header><div class="eyebrow">BCA • FULL STACK DEVELOPMENT</div><h1>Backend Development<br>Lab Programs</h1><p>All 10 backend practical programs from your DOCX notes, arranged in a searchable and copy-friendly format.</p></header>
+<main class="wrap">
+<div class="notice"><strong>Important:</strong> This page is a code reference for GitHub Pages. Flask and Node.js backend servers cannot run directly inside GitHub Pages; run the programs on your computer using Python or Node.js.</div>
+<div class="tools"><input id="search" type="search" placeholder="Search programs (e.g. Flask, CRUD, Login...)"><span class="count" id="count">10 programs</span></div>
+<section id="programs">
+    <article class="program" data-search="1.build a user list api using flask: python">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 01</span><h2>1.Build a User List API using Flask:</h2><span class="tag">PYTHON</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" >
+        <div class="code-toolbar"><span>app.py</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>from flask import Flask, jsonify
+app = Flask(__name__)
+users = [
+    {&quot;id&quot;: 1, &quot;name&quot;: &quot;Rahul&quot;, &quot;email&quot;: &quot;rahul@example.com&quot;},
+    {&quot;id&quot;: 2, &quot;name&quot;: &quot;Priya&quot;, &quot;email&quot;: &quot;priya@example.com&quot;},
+    {&quot;id&quot;: 3, &quot;name&quot;: &quot;Ananya&quot;, &quot;email&quot;: &quot;ananya@example.com&quot;},
+    {&quot;id&quot;: 4, &quot;name&quot;: &quot;Kiran&quot;, &quot;email&quot;: &quot;kiran@example.com&quot;},
+    {&quot;id&quot;: 5, &quot;name&quot;: &quot;Arjun&quot;, &quot;email&quot;: &quot;arjun@example.com&quot;}
+]
+@app.route(&#x27;/users&#x27;, methods=[&#x27;GET&#x27;])
+def get_users():
+    return jsonify(users)   # Response: JSON list of users
+@app.route(&#x27;/users/&lt;int:id&gt;&#x27;, methods=[&#x27;GET&#x27;])
+def get_user(id):
+    user = next((u for u in users if u[&quot;id&quot;] == id), None)
+    return jsonify(user) if user else (&quot;Not Found&quot;, 404)
+if __name__ == &#x27;__main__&#x27;:
+    app.run(debug=True)</code></pre>
+      </div>
+    </article>
+    <article class="program" data-search="2. create a student registration api: python">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 02</span><h2>2. Create a Student Registration API:</h2><span class="tag">PYTHON</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" hidden>
+        <div class="code-toolbar"><span>app.py</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>from flask import Flask, request, jsonify
+import re
+app = Flask(__name__)
+def is_valid_email(email):
+    pattern = r&#x27;^[\w\.-]+@[\w\.-]+\.\w+$&#x27;
+    return re.match(pattern, email)
+@app.route(&#x27;/&#x27;)
+def home():
+    return &quot;Welcome to Student Registration API&quot;
+@app.route(&#x27;/register&#x27;, methods=[&#x27;GET&#x27;])
+def register_form():
+    return &#x27;&#x27;&#x27;
+    &lt;h2&gt;Student Registration&lt;/h2&gt;
+    &lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
+        Name: &lt;input type=&quot;text&quot; name=&quot;name&quot;&gt;&lt;br&gt;&lt;br&gt;
+        Email: &lt;input type=&quot;text&quot; name=&quot;email&quot;&gt;&lt;br&gt;&lt;br&gt;
+        &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+    &#x27;&#x27;&#x27;
+@app.route(&#x27;/register&#x27;, methods=[&#x27;POST&#x27;])
+def register_student():
+    name = request.form.get(&quot;name&quot;)
+    email = request.form.get(&quot;email&quot;)
+    if not name or not email:
+        return &quot;&lt;p style=&#x27;color:red;&#x27;&gt;Error: Name and Email are required&lt;/p&gt;&quot;
+    if not is_valid_email(email):
+        return &quot;&lt;p style=&#x27;color:red;&#x27;&gt;Error: Invalid email format&lt;/p&gt;&quot;
+    return f&quot;&quot;&quot;
+    &lt;h3 style=&#x27;color:green;&#x27;&gt;Registration successful!&lt;/h3&gt;
+    &lt;p&gt;Name: {name}&lt;/p&gt;
+    &lt;p&gt;Email: {email}&lt;/p&gt;
+    &quot;&quot;&quot;
+if __name__ == &#x27;__main__&#x27;:
+    app.run(debug=True)</code></pre>
+      </div>
+    </article>
+    <article class="program" data-search="3. implement crud api with database: python">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 03</span><h2>3. Implement CRUD API with Database:</h2><span class="tag">PYTHON</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" hidden>
+        <div class="code-toolbar"><span>app.py</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>import sqlite3
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+# Initialize database
+def init_db():
+    conn = sqlite3.connect(&#x27;students.db&#x27;)
+    cursor = conn.cursor()
+    cursor.execute(&#x27;&#x27;&#x27;
+        CREATE TABLE IF NOT EXISTS students (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            email TEXT NOT NULL
+        )
+    &#x27;&#x27;&#x27;)
+    conn.commit()
+    conn.close()
+init_db()
+@app.route(&#x27;/students&#x27;, methods=[&#x27;POST&#x27;])
+def add_student():
+    data = request.json
+    name = data.get(&quot;name&quot;)
+    email = data.get(&quot;email&quot;)
+   if not name or not email:
+        return jsonify({&quot;error&quot;: &quot;Name and Email required&quot;}), 400
+    conn = sqlite3.connect(&#x27;students.db&#x27;)
+    cursor = conn.cursor()
+    cursor.execute(&quot;INSERT INTO students (name, email) VALUES (?, ?)&quot;, (name, email))
+    conn.commit()
+    student_id = cursor.lastrowid
+    conn.close()
+    return jsonify({&quot;message&quot;: &quot;Student added successfully&quot;, &quot;id&quot;: student_id}), 201
+@app.route(&#x27;/students&#x27;, methods=[&#x27;GET&#x27;])
+def get_students():
+    conn = sqlite3.connect(&#x27;students.db&#x27;)
+    cursor = conn.cursor()
+    cursor.execute(&quot;SELECT id, name, email FROM students&quot;)
+    rows = cursor.fetchall()
+    conn.close()
+    students = [{&quot;id&quot;: r[0], &quot;name&quot;: r[1], &quot;email&quot;: r[2]} for r in rows]
+    return jsonify(students)
+if __name__ == &#x27;__main__&#x27;:
+    app.run(debug=True)</code></pre>
+      </div>
+    </article>
+    <article class="program" data-search="4. extend crud with update and delete: python">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 04</span><h2>4. Extend CRUD with Update and Delete:</h2><span class="tag">PYTHON</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" hidden>
+        <div class="code-toolbar"><span>app.py</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>import sqlite3
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+def init_db():
+    conn = sqlite3.connect(&#x27;students.db&#x27;)
+    cursor = conn.cursor()
+    cursor.execute(&#x27;&#x27;&#x27;
+        CREATE TABLE IF NOT EXISTS students (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            email TEXT NOT NULL
+        )
+    &#x27;&#x27;&#x27;)
+    conn.commit()
+    conn.close()
+init_db()
+# Add student (POST)
+@app.route(&#x27;/students&#x27;, methods=[&#x27;POST&#x27;])
+def add_student():
+    data = request.json
+    name = data.get(&quot;name&quot;)
+    email = data.get(&quot;email&quot;)
+    conn = sqlite3.connect(&#x27;students.db&#x27;)
+    cursor = conn.cursor()
+    cursor.execute(&quot;INSERT INTO students (name, email) VALUES (?, ?)&quot;, (name, email))
+    conn.commit()
+    student_id = cursor.lastrowid
+    conn.close()
+    return jsonify({&quot;message&quot;: &quot;Student added successfully&quot;, &quot;id&quot;: student_id}), 201
+@app.route(&#x27;/students&#x27;, methods=[&#x27;GET&#x27;])
+def get_students():
+    conn = sqlite3.connect(&#x27;students.db&#x27;)
+    cursor = conn.cursor()
+    cursor.execute(&quot;SELECT id, name, email FROM students&quot;)
+    rows = cursor.fetchall()
+    conn.close()
+    students = [{&quot;id&quot;: r[0], &quot;name&quot;: r[1], &quot;email&quot;: r[2]} for r in rows]
+    return jsonify(students)
+@app.route(&#x27;/students/&lt;int:student_id&gt;&#x27;, methods=[&#x27;PUT&#x27;])
+def update_student(student_id):
+    data = request.json
+    new_name = data.get(&quot;name&quot;)
+    conn = sqlite3.connect(&#x27;students.db&#x27;)
+    cursor = conn.cursor()
+    cursor.execute(&quot;UPDATE students SET name=? WHERE id=?&quot;, (new_name, student_id))
+    conn.commit()
+    updated = cursor.rowcount
+    conn.close()
+    if updated:
+        return jsonify({&quot;message&quot;: &quot;Student updated successfully&quot;})
+    return jsonify({&quot;error&quot;: &quot;Student not found&quot;}), 404
+@app.route(&#x27;/students/&lt;int:student_id&gt;&#x27;, methods=[&#x27;DELETE&#x27;])
+def delete_student(student_id):
+    conn = sqlite3.connect(&#x27;students.db&#x27;)
+    cursor = conn.cursor()
+    cursor.execute(&quot;DELETE FROM students WHERE id=?&quot;, (student_id,))
+    conn.commit()
+    deleted = cursor.rowcount
+    conn.close()
+    if deleted:
+        return jsonify({&quot;message&quot;: &quot;Student deleted successfully&quot;})
+    return jsonify({&quot;error&quot;: &quot;Student not found&quot;}), 404
+if __name__ == &#x27;__main__&#x27;:
+    app.run(debug=True)</code></pre>
+      </div>
+    </article>
+    <article class="program" data-search="5. build product api using node.js (express): javascript">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 05</span><h2>5. Build Product API using Node.js (Express):</h2><span class="tag">JAVASCRIPT</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" hidden>
+        <div class="code-toolbar"><span>app.js</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>const express = require(&#x27;express&#x27;);
+const app = express();
+app.use(express.json());
+let products = [
+    { id: 1, name: &quot;Laptop&quot;, price: 50000 },
+    { id: 2, name: &quot;Phone&quot;, price: 20000 }
+];
+app.get(&#x27;/products&#x27;, (req, res) =&gt; {
+    res.json(products);
+});
+app.post(&#x27;/products&#x27;, (req, res) =&gt; {
+    const { name, price } = req.body;
+    const newProduct = {
+        id: products.length + 1,
+        name,
+        price
+    };
+    products.push(newProduct);
+    res.status(201).json({
+        message: &quot;Product added successfully&quot;,
+        product: newProduct
+    });
+});
+const PORT = 3000;
+app.listen(PORT, () =&gt; {
+    console.log(`Server running on http://localhost:${PORT}`);
+});</code></pre>
+      </div>
+    </article>
+    <article class="program" data-search="6. add middleware and validation: javascript">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 06</span><h2>6. Add Middleware and Validation:</h2><span class="tag">JAVASCRIPT</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" hidden>
+        <div class="code-toolbar"><span>app.js</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>const express = require(&#x27;express&#x27;);
+const app = express();
+app.use(express.json());
+app.use((req, res, next) =&gt; {
+    console.log(`${req.method} ${req.url}`);
+    next();
+});
+let products = [
+    { id: 1, name: &quot;Laptop&quot;, price: 50000 },
+    { id: 2, name: &quot;Phone&quot;, price: 20000 }
+];
+app.get(&#x27;/products&#x27;, (req, res) =&gt; {
+    res.json(products);
+});
+app.post(&#x27;/products&#x27;, (req, res) =&gt; {
+    const { name, price } = req.body;
+    if (!name || name.trim() === &quot;&quot;) {
+        return res.status(400).json({ error: &quot;Product name cannot be empty&quot; });
+    }
+    if (!price || price &lt;= 0) {
+        return res.status(400).json({ error: &quot;Product price must be greater than 0&quot; });
+    }
+    const newProduct = {
+        id: products.length + 1,
+        name,
+        price
+    };
+    products.push(newProduct);
+    res.status(201).json({
+        message: &quot;Product added successfully&quot;,
+        product: newProduct
+    });
+});
+const PORT = 3000;
+app.listen(PORT, () =&gt; {
+    console.log(`Server running on http://localhost:${PORT}`);
+});</code></pre>
+      </div>
+    </article>
+    <article class="program" data-search="7. build a task manager api: python">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 07</span><h2>7. Build a Task Manager API:</h2><span class="tag">PYTHON</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" hidden>
+        <div class="code-toolbar"><span>app.py</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>from flask import Flask, request, jsonify
+app = Flask(__name__)
+tasks = []
+@app.route(&#x27;/tasks&#x27;, methods=[&#x27;POST&#x27;])
+def add_task():
+    data = request.get_json()
+    if not data or &quot;title&quot; not in data:
+        return jsonify({&quot;error&quot;: &quot;Title is required&quot;}), 400
+    if data.get(&quot;status&quot;) not in [&quot;pending&quot;, &quot;in-progress&quot;, &quot;completed&quot;, None]:
+        return jsonify({&quot;error&quot;: &quot;Invalid status&quot;}), 400
+    task = {
+        &quot;id&quot;: len(tasks) + 1,
+        &quot;title&quot;: data[&quot;title&quot;],
+        &quot;status&quot;: data.get(&quot;status&quot;, &quot;pending&quot;)
+    }
+    tasks.append(task)
+    return jsonify(task), 201
+@app.route(&#x27;/tasks&#x27;, methods=[&#x27;GET&#x27;])
+def get_tasks():
+    return jsonify(tasks), 200
+@app.route(&#x27;/tasks/&lt;int:task_id&gt;&#x27;, methods=[&#x27;GET&#x27;])
+def get_task(task_id):
+    task = next((t for t in tasks if t[&quot;id&quot;] == task_id), None)
+    if task:
+        return jsonify(task), 200
+    return jsonify({&quot;error&quot;: &quot;Task not found&quot;}), 404
+@app.route(&#x27;/tasks/&lt;int:task_id&gt;&#x27;, methods=[&#x27;PUT&#x27;])
+def update_task(task_id):
+    data = request.get_json()
+    task = next((t for t in tasks if t[&quot;id&quot;] == task_id), None)
+    if not task:
+        return jsonify({&quot;error&quot;: &quot;Task not found&quot;}), 404
+    if &quot;title&quot; in data:
+        task[&quot;title&quot;] = data[&quot;title&quot;]
+    if &quot;status&quot; in data:
+        if data[&quot;status&quot;] not in [&quot;pending&quot;, &quot;in-progress&quot;, &quot;completed&quot;]:
+            return jsonify({&quot;error&quot;: &quot;Invalid status&quot;}), 400
+        task[&quot;status&quot;] = data[&quot;status&quot;]
+    return jsonify(task), 200
+@app.route(&#x27;/tasks/&lt;int:task_id&gt;&#x27;, methods=[&#x27;DELETE&#x27;])
+def delete_task(task_id):
+    global tasks
+    task = next((t for t in tasks if t[&quot;id&quot;] == task_id), None)
+    if not task:
+        return jsonify({&quot;error&quot;: &quot;Task not found&quot;}), 404
+    tasks = [t for t in tasks if t[&quot;id&quot;] != task_id]
+    return jsonify({&quot;message&quot;: &quot;Task deleted&quot;}), 200
+if __name__ == &#x27;__main__&#x27;:
+    app.run(debug=True)</code></pre>
+      </div>
+    </article>
+    <article class="program" data-search="8. build a login api: python">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 08</span><h2>8. Build a Login API:</h2><span class="tag">PYTHON</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" hidden>
+        <div class="code-toolbar"><span>app.py</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>from flask import Flask, request, jsonify
+app = Flask(__name__)
+VALID_USERNAME = &quot;admin&quot;
+VALID_PASSWORD = &quot;12345&quot;
+@app.route(&#x27;/login&#x27;, methods=[&#x27;POST&#x27;])
+def login():
+    data = request.get_json()
+    username = data.get(&quot;username&quot;)
+    password = data.get(&quot;password&quot;)
+    if username == VALID_USERNAME and password == VALID_PASSWORD:
+        return jsonify({
+            &quot;status&quot;: &quot;success&quot;,
+            &quot;message&quot;: &quot;Login successful!&quot;
+        }), 200
+    else:
+        return jsonify({
+            &quot;status&quot;: &quot;failure&quot;,
+            &quot;message&quot;: &quot;Invalid username or password&quot;
+        }), 401
+if __name__ == &#x27;__main__&#x27;:
+    app.run(debug=True)</code></pre>
+      </div>
+    </article>
+    <article class="program" data-search="9. build weather data api integration: python">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 09</span><h2>9. Build Weather Data API Integration:</h2><span class="tag">PYTHON</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" hidden>
+        <div class="code-toolbar"><span>app.py</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>from flask import Flask, request, jsonify
+import requests
+app = Flask(__name__)
+API_KEY = &quot;YOUR_API_KEY&quot;
+BASE_URL = &quot;https://api.openweathermap.org/data/2.5/weather&quot;
+@app.route(&#x27;/weather&#x27;, methods=[&#x27;GET&#x27;])
+def get_weather():
+    city = request.args.get(&#x27;city&#x27;, default=&#x27;Mysore&#x27;)
+    params = {
+        &quot;q&quot;: city,
+        &quot;appid&quot;: API_KEY,
+        &quot;units&quot;: &quot;metric&quot;
+    }
+    response = requests.get(BASE_URL, params=params)
+    if response.status_code == 200:
+        data = response.json()
+        formatted = {
+            &quot;city&quot;: data.get(&quot;name&quot;),
+            &quot;temperature&quot;: data[&quot;main&quot;][&quot;temp&quot;],
+            &quot;description&quot;: data[&quot;weather&quot;][0][&quot;description&quot;],
+            &quot;humidity&quot;: data[&quot;main&quot;][&quot;humidity&quot;],
+            &quot;wind_speed&quot;: data[&quot;wind&quot;][&quot;speed&quot;]
+        }
+        return jsonify(formatted)
+    else:
+        print(response.status_code, response.text)
+        return jsonify({
+            &quot;error&quot;: &quot;Unable to fetch weather data&quot;
+        }), response.status_code
+if __name__ == &#x27;__main__&#x27;:
+    app.run(debug=True)</code></pre>
+      </div>
+    </article>
+    <article class="program" data-search="10. create workflow using n8n: python">
+      <div class="program-head">
+        <div><span class="number">PROGRAM 10</span><h2>10. Create Workflow using n8n:</h2><span class="tag">PYTHON</span></div>
+        <button class="toggle" aria-label="Toggle code" onclick="toggleCode(this)">Show code</button>
+      </div>
+      <div class="code-area" hidden>
+        <div class="code-toolbar"><span>app.py</span><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+        <pre><code>from flask import Flask, request, jsonify
+import requests
+app = Flask(__name__)
+N8N_WEBHOOK_URL = &quot;https://chandankrishna.app.n8n.cloud/webhook/student-registration&quot;
+@app.route(&#x27;/send-to-n8n&#x27;, methods=[&#x27;POST&#x27;])
+def send_to_n8n():
+    data = {
+        &quot;student_name&quot;: &quot;Anu&quot;,
+        &quot;course&quot;: &quot;BCA-Full Stack Development&quot;,
+        &quot;status&quot;: &quot;Registered&quot;
+    }
+    response = requests.post(N8N_WEBHOOK_URL, json=data)
+    return jsonify({
+        &quot;sent_data&quot;: data,
+        &quot;n8n_response&quot;: response.text
+    })
+if __name__ == &quot;__main__&quot;:
+    app.run(debug=True)</code></pre>
+      </div>
+    </article></section>
+<section class="guide"><h2>How to run these backend programs</h2>
+<ol>
+<li>Install <strong>Python 3</strong> for Flask programs, or <strong>Node.js</strong> for Express programs.</li>
+<li>For Flask, open Terminal / Command Prompt and run: <code>pip install flask requests</code></li>
+<li>Save the selected Python code as <code>app.py</code>, then run: <code>python app.py</code></li>
+<li>For Express programs, create a project folder and run: <code>npm init -y</code> then <code>npm install express</code>.</li>
+<li>Save the JavaScript code as <code>app.js</code>, then run: <code>node app.js</code></li>
+<li>Open the local address shown in the terminal (usually <code>http://127.0.0.1:5000</code> for Flask or <code>http://localhost:3000</code> for Express). Use Postman or an API client for POST, PUT and DELETE requests.</li>
+</ol>
+<p style="color:#f5c978">Exam tip: Be ready to explain the code, HTTP methods (GET, POST, PUT, DELETE), API routes, and how to start the server.</p>
+</section></main><footer>Backend Development Lab • Study and practical reference</footer>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.program')], count=document.getElementById('count');
+search.addEventListener('input',()=>{let q=search.value.toLowerCase(),n=0;cards.forEach(c=>{let show=c.innerText.toLowerCase().includes(q)||c.dataset.search.includes(q);c.classList.toggle('hidden',!show);if(show)n++});count.textContent=n+' program'+(n===1?'':'s')});
+function toggleCode(btn){const area=btn.closest('.program').querySelector('.code-area');area.hidden=!area.hidden;btn.textContent=area.hidden?'Show code':'Hide code'}
+async function copyCode(btn){const code=btn.closest('.code-area').querySelector('code').innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy code',1400)}catch(e){btn.textContent='Select and copy'}}
+</script></body></html>
